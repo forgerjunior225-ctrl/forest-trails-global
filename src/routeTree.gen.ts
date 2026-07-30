@@ -10,6 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as BlogRouteImport } from './routes/blog'
+import { Route as CommunityRouteImport } from './routes/community'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as PlannerRouteImport } from './routes/planner'
 import { Route as ToursRouteImport } from './routes/tours'
@@ -19,6 +23,26 @@ import { Route as DestinationsIdRouteImport } from './routes/destinations.$id'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunityRoute = CommunityRouteImport.update({
+  id: '/community',
+  path: '/community',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MapRoute = MapRouteImport.update({
@@ -49,6 +73,10 @@ const DestinationsIdRoute = DestinationsIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/blog': typeof BlogRoute
+  '/community': typeof CommunityRoute
+  '/contact': typeof ContactRoute
   '/map': typeof MapRoute
   '/planner': typeof PlannerRoute
   '/tours': typeof ToursRoute
@@ -57,6 +85,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/blog': typeof BlogRoute
+  '/community': typeof CommunityRoute
+  '/contact': typeof ContactRoute
   '/map': typeof MapRoute
   '/planner': typeof PlannerRoute
   '/tours': typeof ToursRoute
@@ -66,6 +98,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/blog': typeof BlogRoute
+  '/community': typeof CommunityRoute
+  '/contact': typeof ContactRoute
   '/map': typeof MapRoute
   '/planner': typeof PlannerRoute
   '/tours': typeof ToursRoute
@@ -76,6 +112,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
+    | '/blog'
+    | '/community'
+    | '/contact'
     | '/map'
     | '/planner'
     | '/tours'
@@ -83,10 +123,23 @@ export interface FileRouteTypes {
     | '/destinations/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/map' | '/planner' | '/tours' | '/destinations/$id' | '/destinations'
+    | '/'
+    | '/about'
+    | '/blog'
+    | '/community'
+    | '/contact'
+    | '/map'
+    | '/planner'
+    | '/tours'
+    | '/destinations/$id'
+    | '/destinations'
   id:
     | '__root__'
     | '/'
+    | '/about'
+    | '/blog'
+    | '/community'
+    | '/contact'
     | '/map'
     | '/planner'
     | '/tours'
@@ -96,6 +149,10 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  BlogRoute: typeof BlogRoute
+  CommunityRoute: typeof CommunityRoute
+  ContactRoute: typeof ContactRoute
   MapRoute: typeof MapRoute
   PlannerRoute: typeof PlannerRoute
   ToursRoute: typeof ToursRoute
@@ -110,6 +167,34 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community': {
+      id: '/community'
+      path: '/community'
+      fullPath: '/community'
+      preLoaderRoute: typeof CommunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/map': {
@@ -152,6 +237,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  BlogRoute: BlogRoute,
+  CommunityRoute: CommunityRoute,
+  ContactRoute: ContactRoute,
   MapRoute: MapRoute,
   PlannerRoute: PlannerRoute,
   ToursRoute: ToursRoute,
