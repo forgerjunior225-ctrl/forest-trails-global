@@ -77,7 +77,7 @@ export function Navbar() {
                 to={item.to}
                 activeOptions={{ exact: item.to === "/" }}
                 activeProps={{ className: "bg-secondary text-secondary-foreground" }}
-                className="rounded-full px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-secondary hover:text-secondary-foreground"
+                className="rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap text-foreground/80 transition-colors hover:bg-secondary hover:text-secondary-foreground"
               >
                 {t(item.key)}
               </Link>
