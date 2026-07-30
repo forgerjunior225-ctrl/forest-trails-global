@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as MapRouteImport } from './routes/map'
+import { Route as PlannerRouteImport } from './routes/planner'
 import { Route as ToursRouteImport } from './routes/tours'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations.index'
 import { Route as DestinationsIdRouteImport } from './routes/destinations.$id'
@@ -17,6 +19,16 @@ import { Route as DestinationsIdRouteImport } from './routes/destinations.$id'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapRoute = MapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlannerRoute = PlannerRouteImport.update({
+  id: '/planner',
+  path: '/planner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ToursRoute = ToursRouteImport.update({
@@ -37,12 +49,16 @@ const DestinationsIdRoute = DestinationsIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/map': typeof MapRoute
+  '/planner': typeof PlannerRoute
   '/tours': typeof ToursRoute
   '/destinations/$id': typeof DestinationsIdRoute
   '/destinations/': typeof DestinationsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/map': typeof MapRoute
+  '/planner': typeof PlannerRoute
   '/tours': typeof ToursRoute
   '/destinations/$id': typeof DestinationsIdRoute
   '/destinations': typeof DestinationsIndexRoute
@@ -50,20 +66,38 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/map': typeof MapRoute
+  '/planner': typeof PlannerRoute
   '/tours': typeof ToursRoute
   '/destinations/$id': typeof DestinationsIdRoute
   '/destinations/': typeof DestinationsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/tours' | '/destinations/$id' | '/destinations/'
+  fullPaths:
+    | '/'
+    | '/map'
+    | '/planner'
+    | '/tours'
+    | '/destinations/$id'
+    | '/destinations/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/tours' | '/destinations/$id' | '/destinations'
-  id: '__root__' | '/' | '/tours' | '/destinations/$id' | '/destinations/'
+  to:
+    '/' | '/map' | '/planner' | '/tours' | '/destinations/$id' | '/destinations'
+  id:
+    | '__root__'
+    | '/'
+    | '/map'
+    | '/planner'
+    | '/tours'
+    | '/destinations/$id'
+    | '/destinations/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  MapRoute: typeof MapRoute
+  PlannerRoute: typeof PlannerRoute
   ToursRoute: typeof ToursRoute
   DestinationsIdRoute: typeof DestinationsIdRoute
   DestinationsIndexRoute: typeof DestinationsIndexRoute
@@ -76,6 +110,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/map': {
+      id: '/map'
+      path: '/map'
+      fullPath: '/map'
+      preLoaderRoute: typeof MapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planner': {
+      id: '/planner'
+      path: '/planner'
+      fullPath: '/planner'
+      preLoaderRoute: typeof PlannerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tours': {
@@ -104,6 +152,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  MapRoute: MapRoute,
+  PlannerRoute: PlannerRoute,
   ToursRoute: ToursRoute,
   DestinationsIdRoute: DestinationsIdRoute,
   DestinationsIndexRoute: DestinationsIndexRoute,
