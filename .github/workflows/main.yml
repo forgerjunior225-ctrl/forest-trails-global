@@ -32,6 +32,29 @@ jobs:
       - name: Build
         run: bun run build
 
+      - name: Generate index.html for GitHub Pages
+        run: |
+          if [ ! -f ./.output/public/index.html ]; then
+            JS_FILE=$(ls ./.output/public/assets/index-*.js | head -n 1 | xargs basename)
+            CSS_FILE=$(ls ./.output/public/assets/styles-*.css | head -n 1 | xargs basename)
+            cat <<EOF > ./.output/public/index.html
+          <!DOCTYPE html>
+          <html lang="en">
+            <head>
+              <meta charset="UTF-8" />
+              <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+              <title>Forest Trails Global</title>
+              <link rel="stylesheet" href="/forest-trails-global/assets/$CSS_FILE" />
+            </head>
+            <body>
+              <div id="root"></div>
+              <script type="module" src="/forest-trails-global/assets/$JS_FILE"></script>
+            </body>
+          </html>
+          EOF
+          fi
+          cp ./.output/public/index.html ./.output/public/404.html
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
