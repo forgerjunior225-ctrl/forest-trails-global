@@ -56,7 +56,8 @@ jobs:
           cp ./.output/public/index.html ./.output/public/404.html
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        id: upload-pages-artifact
+        uses: actions/upload-pages-artifact@v4
         with:
           path: ./.output/public
 
