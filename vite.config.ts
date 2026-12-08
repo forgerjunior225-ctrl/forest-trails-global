@@ -6,8 +6,8 @@ export default defineConfig({
   },
   tanstackStart: {
     server: { entry: "server" },
-    prerender: {
-      enabled: false,
+    spa: {
+      enabled: true,
     },
   },
   ssr: false,
