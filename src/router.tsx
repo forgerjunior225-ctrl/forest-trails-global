@@ -7,6 +7,7 @@ export const getRouter = () => {
 
   const router = createRouter({
     routeTree,
+    basepath: "/forest-trails-global/",
     context: { queryClient },
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
